@@ -148,7 +148,10 @@ app/            # Android 17 Material 3 Expressive app source + reproducible bui
 daemon/         # Hardened C TinyALSA + Qualcomm Helium FM daemon (fm_tuner.c)
 magisk-module/  # Magisk module scripts, VINTF manifest fragment, and offline WebUI
 releases/       # Ready-to-install Magisk module (.zip) and signed APK (.apk)
+DEVELOPMENT.md  # Full architecture, quirk notes, and handoff guide for developers / AI agents
 ```
+
+> **For future developers & AI coding agents:** Read [`DEVELOPMENT.md`](DEVELOPMENT.md) first for the full technical rationale, hardware quirks (`tfa98xx`, SKU VINTF, Android 17 `LD_LIBRARY_PATH`, persistent `su` shell), and release checklist.
 
 ## Credits & License
 
