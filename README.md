@@ -2,9 +2,13 @@
 
 Offline, over-the-air **stereo hardware FM radio** — supporting **both dual built-in speakers and 3.5mm headphones** — for the **OnePlus Nord N10 5G** (`billie` / `OnePlusN10`, Snapdragon 690 / SM6350) running **LineageOS 24.0 (Android 17)** with **SELinux Enforcing** and **zero modifications to `/system` or `/vendor`**.
 
-> **Downloads:** Grab the latest Magisk module and APK from [`releases/`](releases/):
-> - **Magisk Module:** [`releases/billie-fm-enabler-v2.2.zip`](releases/billie-fm-enabler-v2.2.zip)
-> - **Android App (Material 3 Expressive / Android 17):** [`releases/billie-fm-radio-v3.4.apk`](releases/billie-fm-radio-v3.4.apk)
+> ### Simple Phone-Only Download & Install (No Computer / No ADB Needed)
+> 1. **Download both files directly on your phone:**
+>    - **Magisk Module (.zip):** [Download `billie-fm-enabler-v2.2.zip`](https://github.com/ashwinADHD/billie_fmradio/raw/main/releases/billie-fm-enabler-v2.2.zip)
+>    - **FM Radio App (.apk):** [Download `billie-fm-radio-v3.4.apk`](https://github.com/ashwinADHD/billie_fmradio/raw/main/releases/billie-fm-radio-v3.4.apk)
+> 2. Open **Magisk** → **Modules** → **Install from storage** → pick `billie-fm-enabler-v2.2.zip` → **Reboot**.
+> 3. Tap `billie-fm-radio-v3.4.apk` to install **FM Radio**.
+> 4. Plug in any **3.5mm cable/headphones** (used as the antenna — Speaker mode works even with a cable plugged in), open **FM Radio**, tap **Turn On** or **Auto Scan**, and tap **Grant** when Magisk asks once. *(Optional: in Magisk → Superuser → FM Radio, turn Notifications OFF for silent background use.)*
 
 ---
 
