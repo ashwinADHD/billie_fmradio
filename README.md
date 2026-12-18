@@ -108,6 +108,24 @@ To enable native FM radio (`FM2`) for all `billie` users without Magisk:
 
 ## Building From Source
 
+### Working From Another Machine
+You can clone this repository on any machine and continue development immediately:
+```sh
+git clone https://github.com/ashwinADHD/billie_fmradio.git
+cd billie_fmradio
+```
+
+1. **Signing keystore (for seamless APK updates):**
+   - Signing keystores (`*.jks`, `*.keystore`) are intentionally gitignored and **never** pushed to GitHub.
+   - To build future APKs that **install directly over `v3.4`** without forcing users to uninstall first, copy your private keystore to the new machine securely and pass it via `KEYSTORE_PATH` (and `KEYSTORE_PASS` if changed):
+     ```sh
+     export KEYSTORE_PATH=/path/to/billie-fm-debug.jks
+     export KEYSTORE_PASS=your_password
+     ```
+   - If `KEYSTORE_PATH` is omitted, `app/build.sh` generates a fresh keystore automatically (users updating across different keys must uninstall the old APK first).
+2. **Repackaging the Magisk module:**
+   - The 4 verified `.so` blobs (`vendor.qti.hardware.fm@1.0-impl.so`, `fm_helium.so`, `libfm-hci.so`, `vendor.qti.hardware.fm@1.0.so`) are already bundled inside `releases/billie-fm-enabler-v2.2.zip` — extract them into `magisk-module/system/` whenever you update `fm_tuner` or the scripts and re-zip.
+
 ### Android APK (`app/`)
 ```sh
 export ANDROID_SDK_ROOT=/path/to/android-sdk   # platforms;android-35 + build-tools;35.0.0
