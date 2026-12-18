@@ -6,7 +6,7 @@ Offline, over-the-air **stereo hardware FM radio** — supporting **both dual bu
 > 1. **Download both files directly on your phone:**
 >    - **Magisk Module (.zip):** [Download `billie-fm-enabler-v2.2.zip`](https://github.com/ashwinADHD/billie_fmradio/raw/main/releases/billie-fm-enabler-v2.2.zip)
 >    - **FM Radio App (.apk):** [Download `billie-fm-radio-v3.4.apk`](https://github.com/ashwinADHD/billie_fmradio/raw/main/releases/billie-fm-radio-v3.4.apk)
-> 2. Open **Magisk** → **Modules** → **Install from storage** → pick `billie-fm-enabler-v2.2.zip` → **Reboot**.
+> 2. Open **Magisk** → **Modules** → **Install from storage** → pick `billie-fm-enabler-v2.2.zip` → **Reboot** *(required after both fresh installs and updates so Magisk mounts the latest `fm_tuner` binary)*.
 > 3. Tap `billie-fm-radio-v3.4.apk` to install **FM Radio**.
 > 4. **Enable Superuser for FM Radio (required for FM tuning, loudspeaker output & recording):**
 >    - Open **Magisk** → **Superuser** tab → toggle **`FM Radio`** **ON**.
