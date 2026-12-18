@@ -1,0 +1,15 @@
+# Build outputs & signing secrets
+app/build/
+*.jks
+*.keystore
+*.idsig
+*.log
+*.wav
+*.png
+
+# Local SDK & upstream reference clones
+android-sdk/
+kernel-stock-a11/
+device-billie-24/
+fm-commonsys-24/
+.DS_Store

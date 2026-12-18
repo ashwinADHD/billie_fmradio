@@ -1,0 +1,6 @@
+id=billie-fm-enabler
+name=OnePlus Nord N10 5G FM Radio Enabler
+version=v2.2
+versionCode=22
+author=billie-fm
+description=Enables real offline hardware FM radio on OnePlus Nord N10 5G (billie, LineageOS 24.0): vendor.qti.hardware.fm@1.0-impl.so, SKU-agnostic VINTF manifest, Helium FM libs, hardened RDS fm_tuner daemon (0600 FIFO, thread-safe RDS, WAV guard, media-scan), and WebUI.

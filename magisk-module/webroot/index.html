@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>billie FM Radio</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #181b22; --accent: #38bdf8;
+    --accent2: #22c55e; --danger: #ef4444; --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin-bottom: 14px; border: 1px solid #262b36; }
+  h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .freq-row { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+  .freq { font-size: 46px; font-weight: 700; letter-spacing: -1px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .unit { font-size: 16px; color: var(--muted); margin-left: 4px; }
+  .step-btn { background: #242936; color: var(--text); border: none; border-radius: 12px; width: 48px; height: 48px; font-size: 22px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 10px 0; }
+  .row { display: flex; gap: 10px; margin-top: 10px; }
+  .btn { flex: 1; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; color: #fff; background: #242936; }
+  .btn.play { background: var(--accent2); color: #052e16; }
+  .btn.stop { background: var(--danger); }
+  .btn.scan { background: var(--accent); color: #082f49; }
+  .btn.active { outline: 2px solid var(--accent); color: var(--accent); }
+  .status { font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #242936; color: var(--accent); margin-left: 6px; }
+  .stn { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 10px; background: #1f2430; margin-top: 8px; }
+  .stn:active { background: #2a3142; }
+  .stn-f { font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .stn-m { font-size: 12px; color: var(--muted); }
+  label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>billie FM Radio <span class="badge" id="modeBadge">IDLE</span></h1>
+    <div class="sub">OnePlus Nord N10 5G • Plug in 3.5mm cable as antenna</div>
+
+    <div class="freq-row">
+      <button class="step-btn" onclick="step(-100)">−</button>
+      <div><span class="freq" id="freqTxt">102.3</span><span class="unit">MHz</span></div>
+      <button class="step-btn" onclick="step(100)">+</button>
+    </div>
+
+    <input type="range" id="freqSlider" min="87500" max="108000" step="100" value="102300" oninput="setFreq(this.value)">
+
+    <div class="row">
+      <button class="btn active" id="outSpk" onclick="setOut('speaker')">Speaker</button>
+      <button class="btn" id="outHp" onclick="setOut('headphones')">Headphones</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <label><span>Volume</span><span id="volTxt">50%</span></label>
+      <input type="range" id="volSlider" min="5" max="100" step="5" value="50" oninput="volTxt.textContent=this.value+'%'">
+    </div>
+
+    <div class="row">
+      <button class="btn play" onclick="play()">Play</button>
+      <button class="btn stop" onclick="stopFm()">Stop</button>
+      <button class="btn scan" onclick="scan()">Scan</button>
+    </div>
+
+    <div class="status" id="status">Ready.</div>
+  </div>
+
+  <div class="card">
+    <h1>Stations</h1>
+    <div id="stations"><div class="stn-m">Tap <b>Scan</b> to find local FM stations.</div></div>
+  </div>
+
+<script>
+const BIN = "LD_LIBRARY_PATH=/system_ext/lib64:/system/lib64:/apex/com.android.art/lib64 /system/bin/fm_tuner";
+let freq = 102300;
+let output = "speaker";
+
+function execShell(cmd) {
+  return new Promise((resolve, reject) => {
+    if (typeof ksu !== "undefined" && ksu.exec) {
+      const cb = "cb_" + Math.random().toString(36).slice(2);
+      window[cb] = (code, stdout, stderr) => {
+        delete window[cb];
+        resolve({ code, stdout: stdout || "", stderr: stderr || "" });
+      };
+      ksu.exec(cmd, "{}", cb);
+    } else {
+      resolve({ code: -1, stdout: "", stderr: "KSU/WebUI API not available" });
+    }
+  });
+}
+
+function setFreq(v) {
+  freq = Math.max(87500, Math.min(108000, parseInt(v, 10)));
+  document.getElementById("freqSlider").value = freq;
+  document.getElementById("freqTxt").textContent = (freq / 1000).toFixed(1);
+}
+function step(d) { setFreq(freq + d); }
+function setOut(o) {
+  output = o;
+  document.getElementById("outSpk").classList.toggle("active", o === "speaker");
+  document.getElementById("outHp").classList.toggle("active", o === "headphones");
+}
+
+async function play() {
+  const vol = document.getElementById("volSlider").value;
+  document.getElementById("status").textContent = `Starting ${(freq/1000).toFixed(1)} MHz (${output})...`;
+  document.getElementById("modeBadge").textContent = output.toUpperCase();
+  await execShell(`nohup sh -c '${BIN} ${output} ${freq} 0 ${vol}' >/data/local/tmp/fm_ui.log 2>&1 &`);
+  setTimeout(refreshStatus, 1800);
+}
+
+async function stopFm() {
+  document.getElementById("status").textContent = "Stopping...";
+  await execShell(`${BIN} stop`);
+  document.getElementById("modeBadge").textContent = "IDLE";
+  document.getElementById("status").textContent = "Stopped.";
+}
+
+async function scan() {
+  document.getElementById("status").textContent = "Scanning 87.5–108.0 MHz (~40s)...";
+  const r = await execShell(`${BIN} scan`);
+  const box = document.getElementById("stations");
+  const lines = r.stdout.split("\n").map(l => l.trim()).filter(l => /^\d{5,6}\s+-?\d+\s+(STEREO|MONO)$/.test(l));
+  if (!lines.length) {
+    box.innerHTML = `<div class="stn-m">No stations parsed. Output: ${r.stdout || r.stderr}</div>`;
+    document.getElementById("status").textContent = "Scan finished (no stations found).";
+    return;
+  }
+  box.innerHTML = "";
+  lines.forEach(l => {
+    const [f, dbm, st] = l.split(/\s+/);
+    const el = document.createElement("div");
+    el.className = "stn";
+    el.innerHTML = `<span class="stn-f">${(parseInt(f,10)/1000).toFixed(1)} MHz</span><span class="stn-m">${dbm} dBm • ${st}</span>`;
+    el.onclick = () => { setFreq(f); play(); };
+    box.appendChild(el);
+  });
+  document.getElementById("status").textContent = `Found ${lines.length} strongest frequencies.`;
+}
+
+async function refreshStatus() {
+  const r = await execShell(`${BIN} status`);
+  if (!r.stdout || r.stdout.trim() === "stopped") {
+    document.getElementById("modeBadge").textContent = "IDLE";
+    return;
+  }
+  const map = {};
+  r.stdout.split("\n").forEach(line => {
+    const i = line.indexOf("=");
+    if (i > 0) map[line.slice(0, i)] = line.slice(i + 1);
+  });
+  if (map.freq) setFreq(map.freq);
+  if (map.mode) document.getElementById("modeBadge").textContent = map.mode.toUpperCase();
+  const extra = [map.ps, map.rt].filter(Boolean).join(" — ");
+  document.getElementById("status").textContent =
+    `${(parseInt(map.freq||freq,10)/1000).toFixed(1)} MHz • ${map.dbm||"?"} dBm • ${map.stereo==="1"?"STEREO":"mono"}${extra ? " • " + extra : ""}`;
+}
+refreshStatus();
+</script>
+</body>
+</html>
