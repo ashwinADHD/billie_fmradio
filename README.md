@@ -8,7 +8,10 @@ Offline, over-the-air **stereo hardware FM radio** — supporting **both dual bu
 >    - **FM Radio App (.apk):** [Download `billie-fm-radio-v3.4.apk`](https://github.com/ashwinADHD/billie_fmradio/raw/main/releases/billie-fm-radio-v3.4.apk)
 > 2. Open **Magisk** → **Modules** → **Install from storage** → pick `billie-fm-enabler-v2.2.zip` → **Reboot**.
 > 3. Tap `billie-fm-radio-v3.4.apk` to install **FM Radio**.
-> 4. Plug in any **3.5mm cable/headphones** (used as the antenna — Speaker mode works even with a cable plugged in), open **FM Radio**, tap **Turn On** or **Auto Scan**, and tap **Grant** when Magisk asks once. *(Optional: in Magisk → Superuser → FM Radio, turn Notifications OFF for silent background use.)*
+> 4. **Enable Superuser for FM Radio (required for FM tuning, loudspeaker output & recording):**
+>    - Open **Magisk** → **Superuser** tab → toggle **`FM Radio`** **ON**.
+>    - *(Optional, recommended)* Tap **`FM Radio`** in the Superuser list and turn **Notifications OFF** for silent background grants (no popup toasts).
+> 5. Plug in any **3.5mm cable/headphones** (used as the antenna — **Speaker** mode works even with a cable plugged in), open **FM Radio**, and tap **Turn On** or **Auto Scan**.
 
 ---
 
